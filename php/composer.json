@@ -1,0 +1,49 @@
+{
+  "name": "crawlora/pgatour",
+  "description": "PHP client for Crawlora's hosted PGA TOUR API. Access tournament schedules, leaderboards, player statistics, records, and scorecards.",
+  "keywords": [
+    "crawlora",
+    "api-client",
+    "sdk",
+    "web-scraping",
+    "scraping-api",
+    "pgatour",
+    "pga-tour",
+    "pgatour-api",
+    "pga-tour-api",
+    "pgatour-scraper",
+    "pga-tour-scraper",
+    "pgatour-data",
+    "pga-tour-data",
+    "pgatour-tournament-schedules",
+    "pgatour-leaderboards",
+    "pgatour-player-statistics",
+    "pgatour-records",
+    "pgatour-scorecards"
+  ],
+  "type": "library",
+  "license": "MIT",
+  "require": {
+    "php": ">=8.1",
+    "ext-curl": "*",
+    "ext-json": "*"
+  },
+  "autoload": {
+    "psr-4": {
+      "Crawlora\\Pgatour\\": "src/Crawlora/Pgatour/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Crawlora\\Pgatour\\Tests\\": "tests/"
+    }
+  },
+  "scripts": {
+    "test": "php tests/client_test.php"
+  },
+  "homepage": "https://crawlora.net/?utm_source=packagist&utm_medium=referral&utm_campaign=platform-clients&utm_content=pgatour-php-homepage",
+  "support": {
+    "source": "https://github.com/Crawlora-org/crawlora-pgatour",
+    "docs": "https://github.com/Crawlora-org/crawlora-pgatour/blob/main/php/README.md"
+  }
+}

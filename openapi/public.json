@@ -1,0 +1,2052 @@
+{
+  "basePath": "/api/v1",
+  "definitions": {
+    "app.Response": {
+      "description": "The Response struct is used for wrapping the API response with a code, message, and data.",
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "description": "Data is the response data (can be any object or null)\n@example {\"id\": 1, \"name\": \"John Doe\"}"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        }
+      },
+      "type": "object"
+    },
+    "pgatour.ResponseDoc": {
+      "properties": {
+        "code": {
+          "type": "integer"
+        },
+        "data": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "msg": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "pgatour.ScheduleSeasonsResponseDoc": {
+      "properties": {
+        "code": {
+          "type": "integer"
+        },
+        "data": {
+          "items": {
+            "$ref": "#/definitions/pgatour.SeasonChoice"
+          },
+          "type": "array"
+        },
+        "msg": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "pgatour.SeasonChoice": {
+      "properties": {
+        "display": {
+          "type": "string"
+        },
+        "value": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "pgatour.StatChoices": {
+      "properties": {
+        "queryTypes": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "statId": {
+          "type": "string"
+        },
+        "tourCode": {
+          "type": "string"
+        },
+        "tournamentPills": {
+          "items": {
+            "$ref": "#/definitions/pgatour.StatTournament"
+          },
+          "type": "array"
+        },
+        "year": {
+          "type": "integer"
+        },
+        "yearPills": {
+          "items": {
+            "$ref": "#/definitions/pgatour.StatYear"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "pgatour.StatOptionsResponseDoc": {
+      "properties": {
+        "code": {
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/pgatour.StatChoices"
+        },
+        "msg": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "pgatour.StatTournament": {
+      "properties": {
+        "displayName": {
+          "type": "string"
+        },
+        "tournamentId": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "pgatour.StatYear": {
+      "properties": {
+        "displaySeason": {
+          "type": "string"
+        },
+        "year": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "pgatour.TournamentLink": {
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "source_path": {
+          "type": "string"
+        },
+        "year": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "pgatour.TournamentLinks": {
+      "properties": {
+        "links": {
+          "items": {
+            "$ref": "#/definitions/pgatour.TournamentLink"
+          },
+          "type": "array"
+        },
+        "unlinked_tournament_ids": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "pgatour.TournamentLinksResponseDoc": {
+      "properties": {
+        "code": {
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/pgatour.TournamentLinks"
+        },
+        "msg": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "host": "api.crawlora.net",
+  "info": {
+    "contact": {
+      "email": "support@crawlora.net",
+      "name": "API Support",
+      "url": "https://crawlora.net"
+    },
+    "description": "Crawlora is a hosted web-data and SERP API: call documented REST endpoints and get normalized JSON instead of HTML to parse — across search/SERP, maps and local, e-commerce, app stores, social, media and finance. One API key; Crawlora runs the proxy rotation, headless browsers and parsing behind the scenes. Billed pay-on-success: charged only on a successful 2xx response, 1-10 credits per call, with a free tier of 2,000 credits per month and no card. A hosted MCP server (mcp.crawlora.net/mcp) exposes the same catalog as agent tools. Search endpoints accept `q` as a universal alias for whichever search-term parameter they document (`query`, `term`, `keyword`, or Amazon's `k`), so one parameter name works across the whole catalog; an explicitly supplied documented name always wins.",
+    "license": {
+      "name": "Crawlora Terms of Service",
+      "url": "https://crawlora.net/terms"
+    },
+    "termsOfService": "https://crawlora.net/terms",
+    "title": "Crawlora API",
+    "version": "1.2",
+    "x-logo": {
+      "altText": "Crawlora",
+      "backgroundColor": "#FFFFFF",
+      "url": "https://raw.githubusercontent.com/Crawlora-org/crawlora-mcp/main/assets/logo-400x400.png"
+    }
+  },
+  "paths": {
+    "/pgatour/cups": {
+      "get": {
+        "description": "Returns the main tour's published cup names, native IDs and current seasons. Cup IDs preserve leading zeroes and are separate from individual-stat IDs.",
+        "operationId": "pgatour-cups",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/pgatour.ResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/pgatour.ResponseDoc"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/pgatour.ResponseDoc"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Discover PGA Tour cup standings",
+        "tags": [
+          "pgatour"
+        ]
+      }
+    },
+    "/pgatour/cups/{cup_id}": {
+      "get": {
+        "description": "Returns source official and projected player arrays with native values, season labels, columns and separator rows. Pair query_type with a short tournament_id from this cup and year's options. Empty projected arrays are preserved. No local ranking, search, sort or projected filter is added.",
+        "operationId": "pgatour-cup-standings",
+        "parameters": [
+          {
+            "description": "Native ID from cup discovery, preserving leading zeroes",
+            "in": "path",
+            "name": "cup_id",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "description": "Year from this cup's options; omission selects the published current season",
+            "in": "query",
+            "name": "year",
+            "type": "integer"
+          },
+          {
+            "description": "Native event mode; requires tournament_id",
+            "enum": [
+              "THROUGH_EVENT",
+              "EVENT_ONLY"
+            ],
+            "in": "query",
+            "name": "query_type",
+            "type": "string"
+          },
+          {
+            "description": "Short native tournament ID from this cup and year's options; requires query_type",
+            "in": "query",
+            "name": "tournament_id",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/pgatour.ResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/pgatour.ResponseDoc"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/pgatour.ResponseDoc"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Read PGA Tour cup standings",
+        "tags": [
+          "pgatour"
+        ]
+      }
+    },
+    "/pgatour/cups/{cup_id}/options": {
+      "get": {
+        "description": "Returns the selected cup's native year labels, year-scoped tournament IDs, official/projected availability and event-query modes. Tournament IDs are short source strings and differ from full statistics-table tournament IDs.",
+        "operationId": "pgatour-cup-options",
+        "parameters": [
+          {
+            "description": "Native ID from cup discovery, preserving leading zeroes",
+            "in": "path",
+            "name": "cup_id",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "description": "Year from this cup's yearPills; omission selects its published current season",
+            "in": "query",
+            "name": "year",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/pgatour.ResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/pgatour.ResponseDoc"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/pgatour.ResponseDoc"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Discover PGA Tour cup year and event selectors",
+        "tags": [
+          "pgatour"
+        ]
+      }
+    },
+    "/pgatour/hole-by-hole": {
+      "get": {
+        "description": "Returns the native hole-by-hole leaderboard unchanged: the current round and rounds list, course headers with each hole's number, order, display value and par, the courses, and for every player each hole's par, yardage, score, status and running round score plus out, in, total and total to par. Without round the source returns the current round; round selects one of the rounds listed in the response and a round outside that list returns 400. An unknown tournament returns 404; the source answers it with an empty shell.",
+        "operationId": "pgatour-hole-by-hole",
+        "parameters": [
+          {
+            "description": "Full native tournament ID such as R2026002",
+            "in": "query",
+            "name": "tournament_id",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "description": "Round number from the response rounds list, 1 to 9; omit for the current round",
+            "in": "query",
+            "name": "round",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/pgatour.ResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/pgatour.ResponseDoc"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/pgatour.ResponseDoc"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/pgatour.ResponseDoc"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Read the hole-by-hole scoring table of a PGA TOUR tournament",
+        "tags": [
+          "pgatour"
+        ]
+      }
+    },
+    "/pgatour/leaderboard": {
+      "get": {
+        "description": "Returns the selected public golf resource with its native identity, tour and resolved season context. Player IDs retain significant leading zeroes.",
+        "operationId": "pgatour-leaderboard",
+        "parameters": [
+          {
+            "default": "R",
+            "description": "R: PGA Tour; S: Champions; H: Korn Ferry; Y: Americas",
+            "enum": [
+              "R",
+              "S",
+              "H",
+              "Y"
+            ],
+            "in": "query",
+            "name": "tour",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/pgatour.ResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get the website-default golf leaderboard",
+        "tags": [
+          "pgatour"
+        ]
+      }
+    },
+    "/pgatour/players": {
+      "get": {
+        "description": "Returns the selected public golf resource with its native identity, tour and resolved season context. Player IDs retain significant leading zeroes.",
+        "operationId": "pgatour-players",
+        "parameters": [
+          {
+            "default": "R",
+            "description": "R: PGA Tour; S: Champions; H: Korn Ferry; Y: Americas",
+            "enum": [
+              "R",
+              "S",
+              "H",
+              "Y"
+            ],
+            "in": "query",
+            "name": "tour",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/pgatour.ResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a professional golf player directory",
+        "tags": [
+          "pgatour"
+        ]
+      }
+    },
+    "/pgatour/players/{player_id}": {
+      "get": {
+        "description": "Returns the player profile page's three player-scoped native queries unchanged: playerProfileOverview (summary tabs and identity, overview stat widgets, recent stories, current-tournament probabilities, latest news and video items, and navigation), playerProfileSummaryData (header identity, tabs and career highlights) and playerProfileTournamentStatus (the current-event status, or null when the player is not in a live event). player_id is a numeric ID from /pgatour/players. An unknown ID returns 404; the source answers it with an empty placeholder profile.",
+        "operationId": "pgatour-player",
+        "parameters": [
+          {
+            "description": "Numeric PGA TOUR player ID from /pgatour/players, preserving leading zeroes",
+            "in": "path",
+            "name": "player_id",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/pgatour.ResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/pgatour.ResponseDoc"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/pgatour.ResponseDoc"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/pgatour.ResponseDoc"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Read one PGA TOUR player profile",
+        "tags": [
+          "pgatour"
+        ]
+      }
+    },
+    "/pgatour/players/{player_id}/career": {
+      "get": {
+        "description": "Returns the native career tab unchanged: one entry per tour the player has played, each with Achievements widgets and the tour wins, international wins, playoff record and national teams sections. No query parameters are accepted.",
+        "operationId": "pgatour-player-career",
+        "parameters": [
+          {
+            "description": "Numeric PGA TOUR player ID from /pgatour/players",
+            "in": "path",
+            "name": "player_id",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/pgatour.ResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/pgatour.ResponseDoc"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/pgatour.ResponseDoc"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/pgatour.ResponseDoc"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Read one PGA TOUR player's career summary",
+        "tags": [
+          "pgatour"
+        ]
+      }
+    },
+    "/pgatour/players/{player_id}/results": {
+      "get": {
+        "description": "Returns the native results tab for one result view unchanged: view pills, the view's own resultPills selectors with the selected option, summary widgets, standings widgets and the results table rows (each tournament row carries the full tournamentId and scorecardEnabled used by /pgatour/scorecard). type selects season (default), tournament, course, majors or career. Each view accepts only the selectors it publishes: season takes tour and season, tournament takes tour and tournament_id, course takes tour and course_id, career takes tour, majors takes none. Call a view without selectors to discover its choices; a supplied selector that does not come back selected returns 400 because the source silently falls back.",
+        "operationId": "pgatour-player-results",
+        "parameters": [
+          {
+            "description": "Numeric PGA TOUR player ID from /pgatour/players",
+            "in": "path",
+            "name": "player_id",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "description": "Native result view; default season",
+            "enum": [
+              "season",
+              "tournament",
+              "course",
+              "majors",
+              "career"
+            ],
+            "in": "query",
+            "name": "type",
+            "type": "string"
+          },
+          {
+            "description": "Tour code from this view's resultPills tour options, for example R or H",
+            "in": "query",
+            "name": "tour",
+            "type": "string"
+          },
+          {
+            "description": "Four-digit season from the season view's resultPills (season view only)",
+            "in": "query",
+            "name": "season",
+            "type": "string"
+          },
+          {
+            "description": "Short native tournament ID from the tournament view's resultPills, for example 490 (tournament view only)",
+            "in": "query",
+            "name": "tournament_id",
+            "type": "string"
+          },
+          {
+            "description": "Native course ID from the course view's resultPills, for example 232 (course view only)",
+            "in": "query",
+            "name": "course_id",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/pgatour.ResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/pgatour.ResponseDoc"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/pgatour.ResponseDoc"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/pgatour.ResponseDoc"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Read one PGA TOUR player's results",
+        "tags": [
+          "pgatour"
+        ]
+      }
+    },
+    "/pgatour/players/{player_id}/stats": {
+      "get": {
+        "description": "Returns the native stats tab unchanged: statOptions and playerCompareOptions selectors, the strokes-gained comparisonData, statPills categories, statsOverview and the full stats rows with value, rank, field average and supporting values. tour and season select a published context and must come back selected in statOptions; the source otherwise falls back to the current season silently, so a mismatch returns 400. Call without selectors to discover the tour and season choices.",
+        "operationId": "pgatour-player-stats",
+        "parameters": [
+          {
+            "description": "Numeric PGA TOUR player ID from /pgatour/players",
+            "in": "path",
+            "name": "player_id",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "description": "Tour code from this player's statOptions, for example R or H",
+            "in": "query",
+            "name": "tour",
+            "type": "string"
+          },
+          {
+            "description": "Four-digit season from this player's statOptions for the selected tour",
+            "in": "query",
+            "name": "season",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/pgatour.ResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/pgatour.ResponseDoc"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/pgatour.ResponseDoc"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/pgatour.ResponseDoc"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Read one PGA TOUR player's season statistics",
+        "tags": [
+          "pgatour"
+        ]
+      }
+    },
+    "/pgatour/priority-rankings": {
+      "get": {
+        "description": "Returns the native priority rankings unchanged: tour, year, the yearPills of every published year, the display year, the through text and every exemption category with its detail text and ranked players. tour is R, S, H or Y (default R) and year is a four-digit year from yearPills (omit for the current table). A year the tour has no table for returns 400.",
+        "operationId": "pgatour-priority-rankings",
+        "parameters": [
+          {
+            "default": "R",
+            "description": "R: PGA Tour; S: Champions; H: Korn Ferry; Y: Americas",
+            "enum": [
+              "R",
+              "S",
+              "H",
+              "Y"
+            ],
+            "in": "query",
+            "name": "tour",
+            "type": "string"
+          },
+          {
+            "description": "Four-digit year from the response yearPills; omit for the current table",
+            "in": "query",
+            "name": "year",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/pgatour.ResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/pgatour.ResponseDoc"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/pgatour.ResponseDoc"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Read the PGA TOUR priority rankings",
+        "tags": [
+          "pgatour"
+        ]
+      }
+    },
+    "/pgatour/records": {
+      "get": {
+        "description": "Returns the native all-time record catalog for the PGA Tour unchanged: every category with its sub-categories and the statistics (record ID and display text) each contains. Use a record ID with /pgatour/records/{record_id}. The source publishes records only for the PGA Tour, so there is no tour selector.",
+        "operationId": "pgatour-records",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/pgatour.ResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/pgatour.ResponseDoc"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/pgatour.ResponseDoc"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List the PGA TOUR all-time record categories",
+        "tags": [
+          "pgatour"
+        ]
+      }
+    },
+    "/pgatour/records/{record_id}": {
+      "get": {
+        "description": "Returns one native all-time record table unchanged: record ID, title, whether rows are player based, the column headers, the category and sub-category names, the primary column index and every row with its player ID and values. record_id comes from /pgatour/records (for example 2-1-11, Lowest 18-Hole Score). An unknown record returns 404; the source answers it with an empty shell.",
+        "operationId": "pgatour-record-stat",
+        "parameters": [
+          {
+            "description": "Record ID from /pgatour/records, such as 2-1-11",
+            "in": "path",
+            "name": "record_id",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/pgatour.ResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/pgatour.ResponseDoc"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/pgatour.ResponseDoc"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/pgatour.ResponseDoc"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Read one PGA TOUR all-time record table",
+        "tags": [
+          "pgatour"
+        ]
+      }
+    },
+    "/pgatour/schedule": {
+      "get": {
+        "description": "Returns the selected public golf resource with its native identity, tour and resolved season context. Player IDs retain significant leading zeroes.",
+        "operationId": "pgatour-schedule",
+        "parameters": [
+          {
+            "default": "R",
+            "description": "R: PGA Tour; S: Champions; H: Korn Ferry; Y: Americas",
+            "enum": [
+              "R",
+              "S",
+              "H",
+              "Y"
+            ],
+            "in": "query",
+            "name": "tour",
+            "type": "string"
+          },
+          {
+            "description": "Native season value from tour-specific season discovery; omission preserves source default",
+            "in": "query",
+            "name": "season",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/pgatour.ResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get the website-default golf schedule",
+        "tags": [
+          "pgatour"
+        ]
+      }
+    },
+    "/pgatour/schedule/seasons": {
+      "get": {
+        "description": "Returns every native season value and display label for the selected tour. Labels such as2022–2023 are not replaced by guessed calendar years. Use returned values with the schedule season selector; omission there preserves its own source default.",
+        "operationId": "pgatour-schedule-seasons",
+        "parameters": [
+          {
+            "description": "Native tour, defaultR",
+            "enum": [
+              "R",
+              "S",
+              "H",
+              "Y"
+            ],
+            "in": "query",
+            "name": "tour",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/pgatour.ScheduleSeasonsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Discover PGA tour-specific schedule seasons",
+        "tags": [
+          "pgatour"
+        ]
+      }
+    },
+    "/pgatour/scorecard": {
+      "get": {
+        "description": "Returns the decoded native ScorecardV3 for one tournament and player unchanged: player identity, current round and hole, and roundScores with every hole's par, score, status, yardage and running score per nine. tournament_id is the full ID from a /pgatour/players/{player_id}/results row. An unknown tournament or a player with no scorecard there returns 404.",
+        "operationId": "pgatour-scorecard",
+        "parameters": [
+          {
+            "description": "Full native tournament ID such as R2026002",
+            "in": "query",
+            "name": "tournament_id",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "description": "Numeric PGA TOUR player ID",
+            "in": "query",
+            "name": "player_id",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/pgatour.ResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/pgatour.ResponseDoc"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/pgatour.ResponseDoc"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/pgatour.ResponseDoc"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Read one PGA TOUR player's tournament scorecard",
+        "tags": [
+          "pgatour"
+        ]
+      }
+    },
+    "/pgatour/scorecard-stats": {
+      "get": {
+        "description": "Returns the decoded native scorecard statistics for one tournament and player unchanged: an All entry and one entry per round with round status and performance, scoring and strokesGained rows carrying label, tournament total, rank, year-to-date value and statId. The pair is checked through the scorecard first because the source answers an unknown player here with a placeholder; an unknown pair returns 404.",
+        "operationId": "pgatour-scorecard-stats",
+        "parameters": [
+          {
+            "description": "Full native tournament ID such as R2026002",
+            "in": "query",
+            "name": "tournament_id",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "description": "Numeric PGA TOUR player ID",
+            "in": "query",
+            "name": "player_id",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/pgatour.ResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/pgatour.ResponseDoc"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/pgatour.ResponseDoc"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/pgatour.ResponseDoc"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Read one PGA TOUR player's scorecard statistics",
+        "tags": [
+          "pgatour"
+        ]
+      }
+    },
+    "/pgatour/shot-details": {
+      "get": {
+        "description": "Returns the decoded native shot details for one tournament, player and round unchanged: display type, the group's player IDs and every hole with par, yardage, score, status, rank, tee, green and pin coordinates and hole images, plus every stroke with play-by-play text, distance, distance remaining, stroke type and from/to locations. round must be a roundNumber from the scorecard's roundScores for the same pair; it is checked first because the source answers an unknown round or tournament with an empty NONE placeholder. An unknown pair returns 404.",
+        "operationId": "pgatour-shot-details",
+        "parameters": [
+          {
+            "description": "Full native tournament ID such as R2026002",
+            "in": "query",
+            "name": "tournament_id",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "description": "Numeric PGA TOUR player ID",
+            "in": "query",
+            "name": "player_id",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "description": "Round number from /pgatour/scorecard roundScores[].roundNumber",
+            "in": "query",
+            "name": "round",
+            "required": true,
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/pgatour.ResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/pgatour.ResponseDoc"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/pgatour.ResponseDoc"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/pgatour.ResponseDoc"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Read one PGA TOUR player's shot details for a round",
+        "tags": [
+          "pgatour"
+        ]
+      }
+    },
+    "/pgatour/signature-standings": {
+      "get": {
+        "description": "Returns the native signature-event standings for the PGA Tour unchanged: the next signature tournament's identity and status, the info texts and logos, and the official and interim player tables with each player's projected points, movement and start flag, plus the explanatory info lines. The source publishes this table only for the PGA Tour, so there is no tour selector.",
+        "operationId": "pgatour-signature-standings",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/pgatour.ResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/pgatour.ResponseDoc"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/pgatour.ResponseDoc"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Read the PGA TOUR signature-event standings",
+        "tags": [
+          "pgatour"
+        ]
+      }
+    },
+    "/pgatour/stats": {
+      "get": {
+        "description": "Returns the selected public golf resource with its native identity, tour and resolved season context. Player IDs retain significant leading zeroes.",
+        "operationId": "pgatour-stats",
+        "parameters": [
+          {
+            "default": "R",
+            "description": "R: PGA Tour; S: Champions; H: Korn Ferry; Y: Americas",
+            "enum": [
+              "R",
+              "S",
+              "H",
+              "Y"
+            ],
+            "in": "query",
+            "name": "tour",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/pgatour.ResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get the golf statistics overview",
+        "tags": [
+          "pgatour"
+        ]
+      }
+    },
+    "/pgatour/stats/{stat_id}": {
+      "get": {
+        "description": "Returns the published player and tour-average rows for a native stat ID. Preserves source season labels, columns, values and selector menus. Use stat options for per-stat years and tournaments; pair query_type with tournament_id. Search, sorting and favorites are not server filters.",
+        "operationId": "pgatour-stat-detail",
+        "parameters": [
+          {
+            "description": "Native stat ID from statistics discovery; leading zeroes are significant",
+            "in": "path",
+            "name": "stat_id",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "default": "R",
+            "description": "Tour",
+            "enum": [
+              "R",
+              "S",
+              "H",
+              "Y"
+            ],
+            "in": "query",
+            "name": "tour",
+            "type": "string"
+          },
+          {
+            "description": "Native year from this stat's options; omission selects the source default",
+            "in": "query",
+            "name": "year",
+            "type": "integer"
+          },
+          {
+            "description": "Native event aggregation; requires tournament_id",
+            "enum": [
+              "THROUGH_EVENT",
+              "EVENT_ONLY"
+            ],
+            "in": "query",
+            "name": "query_type",
+            "type": "string"
+          },
+          {
+            "description": "Native tournament ID from this stat and year's options; requires query_type",
+            "in": "query",
+            "name": "tournament_id",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/pgatour.ResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/pgatour.ResponseDoc"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/pgatour.ResponseDoc"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Read a PGA Tour statistics table",
+        "tags": [
+          "pgatour"
+        ]
+      }
+    },
+    "/pgatour/stats/{stat_id}/options": {
+      "get": {
+        "description": "Returns the native years, season labels, tournaments and event-query types for one statistics table. A year selector refreshes the tournament choices for that season. Stat IDs and category groups come from statistics discovery.",
+        "operationId": "pgatour-stat-options",
+        "parameters": [
+          {
+            "description": "Native stat ID from statistics discovery; leading zeroes are significant",
+            "in": "path",
+            "name": "stat_id",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "default": "R",
+            "description": "Tour",
+            "enum": [
+              "R",
+              "S",
+              "H",
+              "Y"
+            ],
+            "in": "query",
+            "name": "tour",
+            "type": "string"
+          },
+          {
+            "description": "Native year from this stat's options",
+            "in": "query",
+            "name": "year",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/pgatour.StatOptionsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/pgatour.ResponseDoc"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/pgatour.ResponseDoc"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Discover PGA Tour statistics selectors",
+        "tags": [
+          "pgatour"
+        ]
+      }
+    },
+    "/pgatour/tournament-leaderboard": {
+      "get": {
+        "description": "Returns the decoded native LeaderboardV3 for one tournament unchanged: tournament status, round header, courses, every player row with position, total, today, thru, round scores, odds and betting-profile fields, winners, messages and feature flags. tournament_id is the full native ID from /pgatour/schedule (current or past, on any of the four tours). Unlike /pgatour/leaderboard, which is the website's current default event, this selects the event. An unknown tournament returns 404; the source answers it with an empty placeholder.",
+        "operationId": "pgatour-tournament-leaderboard",
+        "parameters": [
+          {
+            "description": "Full native tournament ID such as R2026002",
+            "in": "query",
+            "name": "tournament_id",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/pgatour.ResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/pgatour.ResponseDoc"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/pgatour.ResponseDoc"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/pgatour.ResponseDoc"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Read the leaderboard of any PGA TOUR tournament",
+        "tags": [
+          "pgatour"
+        ]
+      }
+    },
+    "/pgatour/tournament-links": {
+      "get": {
+        "description": "Returns year, slug and ID from actual main-tour schedule/sitemap links. Schedule events without a matching source link are listed separately; their slugs are not guessed. Use returned contexts with tournament tab endpoints.",
+        "operationId": "pgatour-tournament-links",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/pgatour.TournamentLinksResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Discover PGA tournament URL contexts",
+        "tags": [
+          "pgatour"
+        ]
+      }
+    },
+    "/pgatour/tournaments/{year}/{slug}/{id}/broadcast": {
+      "get": {
+        "description": "Returns native regional broadcast schedules, network metadata and the actual source country code. There is no country selector or worldwide-coverage promise. Native stream and simulcast URL fields are returned as published; no stream is fetched. Use year, slug and full main-tour ID from tournament-link discovery.",
+        "operationId": "pgatour-tournament-broadcast",
+        "parameters": [
+          {
+            "description": "Four-digit native tournament URL year",
+            "in": "path",
+            "name": "year",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "description": "Native tournament URL slug from link discovery",
+            "in": "path",
+            "name": "slug",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "description": "Complete main-tour tournament ID",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/pgatour.ResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get PGA tournament broadcast coverage",
+        "tags": [
+          "pgatour"
+        ]
+      }
+    },
+    "/pgatour/tournaments/{year}/{slug}/{id}/course-stats": {
+      "get": {
+        "description": "Returns every native course, round summary and hole statistic. Null all-round selectors remain null. Supply canonical year, slug and full tournament ID from tournament-link discovery. Other tours and team-event variants are not qualified by this local contract.",
+        "operationId": "pgatour-tournament-course-stats",
+        "parameters": [
+          {
+            "description": "Canonical tournament URL year, matching the full ID",
+            "in": "path",
+            "name": "year",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "description": "Canonical main-tour tournament URL slug from schedule",
+            "in": "path",
+            "name": "slug",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "description": "Full native main-tour tournament ID, for example R2026457",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/pgatour.ResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get PGA Tour tournament course statistics",
+        "tags": [
+          "pgatour"
+        ]
+      }
+    },
+    "/pgatour/tournaments/{year}/{slug}/{id}/field": {
+      "get": {
+        "description": "Returns the complete native field and alternate lists, status and qualifying metadata. It does not equate field membership with leaderboard rows. Supply canonical year, slug and full tournament ID from tournament-link discovery. Other tours and team-event variants are not qualified by this local contract.",
+        "operationId": "pgatour-tournament-field",
+        "parameters": [
+          {
+            "description": "Canonical tournament URL year, matching the full ID",
+            "in": "path",
+            "name": "year",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "description": "Canonical main-tour tournament URL slug from schedule",
+            "in": "path",
+            "name": "slug",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "description": "Full native main-tour tournament ID, for example R2026457",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/pgatour.ResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get PGA Tour tournament field and alternates",
+        "tags": [
+          "pgatour"
+        ]
+      }
+    },
+    "/pgatour/tournaments/{year}/{slug}/{id}/overview": {
+      "get": {
+        "description": "Returns native tournament facts, courses and individual champion history. Source ticket links and favorite flags are returned as published. Supply canonical year, slug and full tournament ID from tournament-link discovery. Other tours and team-event variants are not qualified by this local contract.",
+        "operationId": "pgatour-tournament-overview",
+        "parameters": [
+          {
+            "description": "Canonical tournament URL year, matching the full ID",
+            "in": "path",
+            "name": "year",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "description": "Canonical main-tour tournament URL slug from schedule",
+            "in": "path",
+            "name": "slug",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "description": "Full native main-tour tournament ID, for example R2026457",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/pgatour.ResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get PGA Tour tournament overview",
+        "tags": [
+          "pgatour"
+        ]
+      }
+    },
+    "/pgatour/tournaments/{year}/{slug}/{id}/past-results": {
+      "get": {
+        "description": "Returns the source default historical results and every native available-season entry. The resolved results ID can refer to a previous year; no year selector is invented. Supply canonical year, slug and full tournament ID from tournament-link discovery. Other tours and team-event variants are not qualified by this local contract.",
+        "operationId": "pgatour-tournament-past-results",
+        "parameters": [
+          {
+            "description": "Canonical tournament URL year, matching the full ID",
+            "in": "path",
+            "name": "year",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "description": "Canonical main-tour tournament URL slug from schedule",
+            "in": "path",
+            "name": "slug",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "description": "Full native main-tour tournament ID, for example R2026457",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/pgatour.ResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get PGA Tour tournament past results",
+        "tags": [
+          "pgatour"
+        ]
+      }
+    },
+    "/pgatour/tournaments/{year}/{slug}/{id}/tee-times": {
+      "get": {
+        "description": "Returns all native rounds, groups and professional player identities with source tee times and timezone. Supply canonical year, slug and full tournament ID from tournament-link discovery. Other tours and team-event variants are not qualified by this local contract.",
+        "operationId": "pgatour-tournament-tee-times",
+        "parameters": [
+          {
+            "description": "Canonical tournament URL year, matching the full ID",
+            "in": "path",
+            "name": "year",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "description": "Canonical main-tour tournament URL slug from schedule",
+            "in": "path",
+            "name": "slug",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "description": "Full native main-tour tournament ID, for example R2026457",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/pgatour.ResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get PGA Tour tournament tee times",
+        "tags": [
+          "pgatour"
+        ]
+      }
+    },
+    "/pgatour/tournaments/{year}/{slug}/{id}/weather": {
+      "get": {
+        "description": "Returns native hourly and daily forecasts, source conditions, wind, humidity, precipitation and Celsius/Fahrenheit strings. Reads the tournament overview resource without calculating weather values. Use year, slug and full main-tour ID from tournament-link discovery.",
+        "operationId": "pgatour-tournament-weather",
+        "parameters": [
+          {
+            "description": "Four-digit native tournament URL year",
+            "in": "path",
+            "name": "year",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "description": "Native tournament URL slug from link discovery",
+            "in": "path",
+            "name": "slug",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "description": "Complete main-tour tournament ID",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/pgatour.ResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get PGA tournament weather forecast",
+        "tags": [
+          "pgatour"
+        ]
+      }
+    }
+  },
+  "schemes": [
+    "https"
+  ],
+  "securityDefinitions": {
+    "ApiKeyAuth": {
+      "in": "header",
+      "name": "x-api-key",
+      "type": "apiKey"
+    }
+  },
+  "swagger": "2.0",
+  "tags": [
+    {
+      "name": "pgatour"
+    }
+  ]
+}

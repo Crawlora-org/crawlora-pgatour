@@ -1,0 +1,1404 @@
+{
+  "platform": "pgatour",
+  "operationCount": 31,
+  "operationIds": [
+    "pgatour-cup-options",
+    "pgatour-cup-standings",
+    "pgatour-cups",
+    "pgatour-hole-by-hole",
+    "pgatour-leaderboard",
+    "pgatour-player",
+    "pgatour-player-career",
+    "pgatour-player-results",
+    "pgatour-player-stats",
+    "pgatour-players",
+    "pgatour-priority-rankings",
+    "pgatour-record-stat",
+    "pgatour-records",
+    "pgatour-schedule",
+    "pgatour-schedule-seasons",
+    "pgatour-scorecard",
+    "pgatour-scorecard-stats",
+    "pgatour-shot-details",
+    "pgatour-signature-standings",
+    "pgatour-stat-detail",
+    "pgatour-stat-options",
+    "pgatour-stats",
+    "pgatour-tournament-broadcast",
+    "pgatour-tournament-course-stats",
+    "pgatour-tournament-field",
+    "pgatour-tournament-leaderboard",
+    "pgatour-tournament-links",
+    "pgatour-tournament-overview",
+    "pgatour-tournament-past-results",
+    "pgatour-tournament-tee-times",
+    "pgatour-tournament-weather"
+  ],
+  "methods": {
+    "cups": "pgatour-cups",
+    "cup_standings": "pgatour-cup-standings",
+    "cup_options": "pgatour-cup-options",
+    "hole_by_hole": "pgatour-hole-by-hole",
+    "leaderboard": "pgatour-leaderboard",
+    "players": "pgatour-players",
+    "player": "pgatour-player",
+    "player_career": "pgatour-player-career",
+    "player_results": "pgatour-player-results",
+    "player_stats": "pgatour-player-stats",
+    "priority_rankings": "pgatour-priority-rankings",
+    "records": "pgatour-records",
+    "record_stat": "pgatour-record-stat",
+    "schedule": "pgatour-schedule",
+    "schedule_seasons": "pgatour-schedule-seasons",
+    "scorecard": "pgatour-scorecard",
+    "scorecard_stats": "pgatour-scorecard-stats",
+    "shot_details": "pgatour-shot-details",
+    "signature_standings": "pgatour-signature-standings",
+    "stats": "pgatour-stats",
+    "stat_detail": "pgatour-stat-detail",
+    "stat_options": "pgatour-stat-options",
+    "tournament_leaderboard": "pgatour-tournament-leaderboard",
+    "tournament_links": "pgatour-tournament-links",
+    "tournament_broadcast": "pgatour-tournament-broadcast",
+    "tournament_course_stats": "pgatour-tournament-course-stats",
+    "tournament_field": "pgatour-tournament-field",
+    "tournament_overview": "pgatour-tournament-overview",
+    "tournament_past_results": "pgatour-tournament-past-results",
+    "tournament_tee_times": "pgatour-tournament-tee-times",
+    "tournament_weather": "pgatour-tournament-weather"
+  },
+  "operations": {
+    "pgatour-cups": {
+      "id": "pgatour-cups",
+      "method": "GET",
+      "path": "/pgatour/cups",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "pgatour-cup-standings": {
+      "id": "pgatour-cup-standings",
+      "method": "GET",
+      "path": "/pgatour/cups/{cup_id}",
+      "pathParams": [
+        "cup_id"
+      ],
+      "queryParams": [
+        {
+          "name": "year",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "query_type",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "THROUGH_EVENT",
+            "EVENT_ONLY"
+          ]
+        },
+        {
+          "name": "tournament_id",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Native ID from cup discovery, preserving leading zeroes",
+          "in": "path",
+          "name": "cup_id",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "description": "Year from this cup's options; omission selects the published current season",
+          "in": "query",
+          "name": "year",
+          "type": "integer"
+        },
+        {
+          "description": "Native event mode; requires tournament_id",
+          "enum": [
+            "THROUGH_EVENT",
+            "EVENT_ONLY"
+          ],
+          "in": "query",
+          "name": "query_type",
+          "type": "string"
+        },
+        {
+          "description": "Short native tournament ID from this cup and year's options; requires query_type",
+          "in": "query",
+          "name": "tournament_id",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "pgatour-cup-options": {
+      "id": "pgatour-cup-options",
+      "method": "GET",
+      "path": "/pgatour/cups/{cup_id}/options",
+      "pathParams": [
+        "cup_id"
+      ],
+      "queryParams": [
+        {
+          "name": "year",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Native ID from cup discovery, preserving leading zeroes",
+          "in": "path",
+          "name": "cup_id",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "description": "Year from this cup's yearPills; omission selects its published current season",
+          "in": "query",
+          "name": "year",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "pgatour-hole-by-hole": {
+      "id": "pgatour-hole-by-hole",
+      "method": "GET",
+      "path": "/pgatour/hole-by-hole",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "tournament_id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "round",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Full native tournament ID such as R2026002",
+          "in": "query",
+          "name": "tournament_id",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "description": "Round number from the response rounds list, 1 to 9; omit for the current round",
+          "in": "query",
+          "name": "round",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "pgatour-leaderboard": {
+      "id": "pgatour-leaderboard",
+      "method": "GET",
+      "path": "/pgatour/leaderboard",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "tour",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "R",
+            "S",
+            "H",
+            "Y"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "default": "R",
+          "description": "R: PGA Tour; S: Champions; H: Korn Ferry; Y: Americas",
+          "enum": [
+            "R",
+            "S",
+            "H",
+            "Y"
+          ],
+          "in": "query",
+          "name": "tour",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "pgatour-players": {
+      "id": "pgatour-players",
+      "method": "GET",
+      "path": "/pgatour/players",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "tour",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "R",
+            "S",
+            "H",
+            "Y"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "default": "R",
+          "description": "R: PGA Tour; S: Champions; H: Korn Ferry; Y: Americas",
+          "enum": [
+            "R",
+            "S",
+            "H",
+            "Y"
+          ],
+          "in": "query",
+          "name": "tour",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "pgatour-player": {
+      "id": "pgatour-player",
+      "method": "GET",
+      "path": "/pgatour/players/{player_id}",
+      "pathParams": [
+        "player_id"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Numeric PGA TOUR player ID from /pgatour/players, preserving leading zeroes",
+          "in": "path",
+          "name": "player_id",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "pgatour-player-career": {
+      "id": "pgatour-player-career",
+      "method": "GET",
+      "path": "/pgatour/players/{player_id}/career",
+      "pathParams": [
+        "player_id"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Numeric PGA TOUR player ID from /pgatour/players",
+          "in": "path",
+          "name": "player_id",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "pgatour-player-results": {
+      "id": "pgatour-player-results",
+      "method": "GET",
+      "path": "/pgatour/players/{player_id}/results",
+      "pathParams": [
+        "player_id"
+      ],
+      "queryParams": [
+        {
+          "name": "type",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "season",
+            "tournament",
+            "course",
+            "majors",
+            "career"
+          ]
+        },
+        {
+          "name": "tour",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "season",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "tournament_id",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "course_id",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Numeric PGA TOUR player ID from /pgatour/players",
+          "in": "path",
+          "name": "player_id",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "description": "Native result view; default season",
+          "enum": [
+            "season",
+            "tournament",
+            "course",
+            "majors",
+            "career"
+          ],
+          "in": "query",
+          "name": "type",
+          "type": "string"
+        },
+        {
+          "description": "Tour code from this view's resultPills tour options, for example R or H",
+          "in": "query",
+          "name": "tour",
+          "type": "string"
+        },
+        {
+          "description": "Four-digit season from the season view's resultPills (season view only)",
+          "in": "query",
+          "name": "season",
+          "type": "string"
+        },
+        {
+          "description": "Short native tournament ID from the tournament view's resultPills, for example 490 (tournament view only)",
+          "in": "query",
+          "name": "tournament_id",
+          "type": "string"
+        },
+        {
+          "description": "Native course ID from the course view's resultPills, for example 232 (course view only)",
+          "in": "query",
+          "name": "course_id",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "pgatour-player-stats": {
+      "id": "pgatour-player-stats",
+      "method": "GET",
+      "path": "/pgatour/players/{player_id}/stats",
+      "pathParams": [
+        "player_id"
+      ],
+      "queryParams": [
+        {
+          "name": "tour",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "season",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Numeric PGA TOUR player ID from /pgatour/players",
+          "in": "path",
+          "name": "player_id",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "description": "Tour code from this player's statOptions, for example R or H",
+          "in": "query",
+          "name": "tour",
+          "type": "string"
+        },
+        {
+          "description": "Four-digit season from this player's statOptions for the selected tour",
+          "in": "query",
+          "name": "season",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "pgatour-priority-rankings": {
+      "id": "pgatour-priority-rankings",
+      "method": "GET",
+      "path": "/pgatour/priority-rankings",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "tour",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "R",
+            "S",
+            "H",
+            "Y"
+          ]
+        },
+        {
+          "name": "year",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "default": "R",
+          "description": "R: PGA Tour; S: Champions; H: Korn Ferry; Y: Americas",
+          "enum": [
+            "R",
+            "S",
+            "H",
+            "Y"
+          ],
+          "in": "query",
+          "name": "tour",
+          "type": "string"
+        },
+        {
+          "description": "Four-digit year from the response yearPills; omit for the current table",
+          "in": "query",
+          "name": "year",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "pgatour-records": {
+      "id": "pgatour-records",
+      "method": "GET",
+      "path": "/pgatour/records",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "pgatour-record-stat": {
+      "id": "pgatour-record-stat",
+      "method": "GET",
+      "path": "/pgatour/records/{record_id}",
+      "pathParams": [
+        "record_id"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Record ID from /pgatour/records, such as 2-1-11",
+          "in": "path",
+          "name": "record_id",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "pgatour-schedule": {
+      "id": "pgatour-schedule",
+      "method": "GET",
+      "path": "/pgatour/schedule",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "tour",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "R",
+            "S",
+            "H",
+            "Y"
+          ]
+        },
+        {
+          "name": "season",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "default": "R",
+          "description": "R: PGA Tour; S: Champions; H: Korn Ferry; Y: Americas",
+          "enum": [
+            "R",
+            "S",
+            "H",
+            "Y"
+          ],
+          "in": "query",
+          "name": "tour",
+          "type": "string"
+        },
+        {
+          "description": "Native season value from tour-specific season discovery; omission preserves source default",
+          "in": "query",
+          "name": "season",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "pgatour-schedule-seasons": {
+      "id": "pgatour-schedule-seasons",
+      "method": "GET",
+      "path": "/pgatour/schedule/seasons",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "tour",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "R",
+            "S",
+            "H",
+            "Y"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Native tour, defaultR",
+          "enum": [
+            "R",
+            "S",
+            "H",
+            "Y"
+          ],
+          "in": "query",
+          "name": "tour",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "pgatour-scorecard": {
+      "id": "pgatour-scorecard",
+      "method": "GET",
+      "path": "/pgatour/scorecard",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "tournament_id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "player_id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Full native tournament ID such as R2026002",
+          "in": "query",
+          "name": "tournament_id",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "description": "Numeric PGA TOUR player ID",
+          "in": "query",
+          "name": "player_id",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "pgatour-scorecard-stats": {
+      "id": "pgatour-scorecard-stats",
+      "method": "GET",
+      "path": "/pgatour/scorecard-stats",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "tournament_id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "player_id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Full native tournament ID such as R2026002",
+          "in": "query",
+          "name": "tournament_id",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "description": "Numeric PGA TOUR player ID",
+          "in": "query",
+          "name": "player_id",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "pgatour-shot-details": {
+      "id": "pgatour-shot-details",
+      "method": "GET",
+      "path": "/pgatour/shot-details",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "tournament_id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "player_id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "round",
+          "in": "query",
+          "type": "integer",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Full native tournament ID such as R2026002",
+          "in": "query",
+          "name": "tournament_id",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "description": "Numeric PGA TOUR player ID",
+          "in": "query",
+          "name": "player_id",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "description": "Round number from /pgatour/scorecard roundScores[].roundNumber",
+          "in": "query",
+          "name": "round",
+          "required": true,
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "pgatour-signature-standings": {
+      "id": "pgatour-signature-standings",
+      "method": "GET",
+      "path": "/pgatour/signature-standings",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "pgatour-stats": {
+      "id": "pgatour-stats",
+      "method": "GET",
+      "path": "/pgatour/stats",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "tour",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "R",
+            "S",
+            "H",
+            "Y"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "default": "R",
+          "description": "R: PGA Tour; S: Champions; H: Korn Ferry; Y: Americas",
+          "enum": [
+            "R",
+            "S",
+            "H",
+            "Y"
+          ],
+          "in": "query",
+          "name": "tour",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "pgatour-stat-detail": {
+      "id": "pgatour-stat-detail",
+      "method": "GET",
+      "path": "/pgatour/stats/{stat_id}",
+      "pathParams": [
+        "stat_id"
+      ],
+      "queryParams": [
+        {
+          "name": "tour",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "R",
+            "S",
+            "H",
+            "Y"
+          ]
+        },
+        {
+          "name": "year",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "query_type",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "THROUGH_EVENT",
+            "EVENT_ONLY"
+          ]
+        },
+        {
+          "name": "tournament_id",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Native stat ID from statistics discovery; leading zeroes are significant",
+          "in": "path",
+          "name": "stat_id",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "default": "R",
+          "description": "Tour",
+          "enum": [
+            "R",
+            "S",
+            "H",
+            "Y"
+          ],
+          "in": "query",
+          "name": "tour",
+          "type": "string"
+        },
+        {
+          "description": "Native year from this stat's options; omission selects the source default",
+          "in": "query",
+          "name": "year",
+          "type": "integer"
+        },
+        {
+          "description": "Native event aggregation; requires tournament_id",
+          "enum": [
+            "THROUGH_EVENT",
+            "EVENT_ONLY"
+          ],
+          "in": "query",
+          "name": "query_type",
+          "type": "string"
+        },
+        {
+          "description": "Native tournament ID from this stat and year's options; requires query_type",
+          "in": "query",
+          "name": "tournament_id",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "pgatour-stat-options": {
+      "id": "pgatour-stat-options",
+      "method": "GET",
+      "path": "/pgatour/stats/{stat_id}/options",
+      "pathParams": [
+        "stat_id"
+      ],
+      "queryParams": [
+        {
+          "name": "tour",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "R",
+            "S",
+            "H",
+            "Y"
+          ]
+        },
+        {
+          "name": "year",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Native stat ID from statistics discovery; leading zeroes are significant",
+          "in": "path",
+          "name": "stat_id",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "default": "R",
+          "description": "Tour",
+          "enum": [
+            "R",
+            "S",
+            "H",
+            "Y"
+          ],
+          "in": "query",
+          "name": "tour",
+          "type": "string"
+        },
+        {
+          "description": "Native year from this stat's options",
+          "in": "query",
+          "name": "year",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "pgatour-tournament-leaderboard": {
+      "id": "pgatour-tournament-leaderboard",
+      "method": "GET",
+      "path": "/pgatour/tournament-leaderboard",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "tournament_id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Full native tournament ID such as R2026002",
+          "in": "query",
+          "name": "tournament_id",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "pgatour-tournament-links": {
+      "id": "pgatour-tournament-links",
+      "method": "GET",
+      "path": "/pgatour/tournament-links",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "pgatour-tournament-broadcast": {
+      "id": "pgatour-tournament-broadcast",
+      "method": "GET",
+      "path": "/pgatour/tournaments/{year}/{slug}/{id}/broadcast",
+      "pathParams": [
+        "year",
+        "slug",
+        "id"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Four-digit native tournament URL year",
+          "in": "path",
+          "name": "year",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "description": "Native tournament URL slug from link discovery",
+          "in": "path",
+          "name": "slug",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "description": "Complete main-tour tournament ID",
+          "in": "path",
+          "name": "id",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "pgatour-tournament-course-stats": {
+      "id": "pgatour-tournament-course-stats",
+      "method": "GET",
+      "path": "/pgatour/tournaments/{year}/{slug}/{id}/course-stats",
+      "pathParams": [
+        "year",
+        "slug",
+        "id"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Canonical tournament URL year, matching the full ID",
+          "in": "path",
+          "name": "year",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "description": "Canonical main-tour tournament URL slug from schedule",
+          "in": "path",
+          "name": "slug",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "description": "Full native main-tour tournament ID, for example R2026457",
+          "in": "path",
+          "name": "id",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "pgatour-tournament-field": {
+      "id": "pgatour-tournament-field",
+      "method": "GET",
+      "path": "/pgatour/tournaments/{year}/{slug}/{id}/field",
+      "pathParams": [
+        "year",
+        "slug",
+        "id"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Canonical tournament URL year, matching the full ID",
+          "in": "path",
+          "name": "year",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "description": "Canonical main-tour tournament URL slug from schedule",
+          "in": "path",
+          "name": "slug",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "description": "Full native main-tour tournament ID, for example R2026457",
+          "in": "path",
+          "name": "id",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "pgatour-tournament-overview": {
+      "id": "pgatour-tournament-overview",
+      "method": "GET",
+      "path": "/pgatour/tournaments/{year}/{slug}/{id}/overview",
+      "pathParams": [
+        "year",
+        "slug",
+        "id"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Canonical tournament URL year, matching the full ID",
+          "in": "path",
+          "name": "year",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "description": "Canonical main-tour tournament URL slug from schedule",
+          "in": "path",
+          "name": "slug",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "description": "Full native main-tour tournament ID, for example R2026457",
+          "in": "path",
+          "name": "id",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "pgatour-tournament-past-results": {
+      "id": "pgatour-tournament-past-results",
+      "method": "GET",
+      "path": "/pgatour/tournaments/{year}/{slug}/{id}/past-results",
+      "pathParams": [
+        "year",
+        "slug",
+        "id"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Canonical tournament URL year, matching the full ID",
+          "in": "path",
+          "name": "year",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "description": "Canonical main-tour tournament URL slug from schedule",
+          "in": "path",
+          "name": "slug",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "description": "Full native main-tour tournament ID, for example R2026457",
+          "in": "path",
+          "name": "id",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "pgatour-tournament-tee-times": {
+      "id": "pgatour-tournament-tee-times",
+      "method": "GET",
+      "path": "/pgatour/tournaments/{year}/{slug}/{id}/tee-times",
+      "pathParams": [
+        "year",
+        "slug",
+        "id"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Canonical tournament URL year, matching the full ID",
+          "in": "path",
+          "name": "year",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "description": "Canonical main-tour tournament URL slug from schedule",
+          "in": "path",
+          "name": "slug",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "description": "Full native main-tour tournament ID, for example R2026457",
+          "in": "path",
+          "name": "id",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "pgatour-tournament-weather": {
+      "id": "pgatour-tournament-weather",
+      "method": "GET",
+      "path": "/pgatour/tournaments/{year}/{slug}/{id}/weather",
+      "pathParams": [
+        "year",
+        "slug",
+        "id"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Four-digit native tournament URL year",
+          "in": "path",
+          "name": "year",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "description": "Native tournament URL slug from link discovery",
+          "in": "path",
+          "name": "slug",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "description": "Complete main-tour tournament ID",
+          "in": "path",
+          "name": "id",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    }
+  }
+}
